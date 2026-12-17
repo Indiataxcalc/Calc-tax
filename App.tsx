@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from 'react';
 import { Header, CalculatorTab, TdsSubTab } from './Header';
 import { CalculatorWorkspace } from './CalculatorWorkspace';
 import { PillarSeoSection } from './PillarSeoSection';
+import { HomeBentoHub } from './HomeBentoHub';
 import { ClusterLinksGrid } from './ClusterLinksGrid';
 const SubPages = lazy(() => import('./SubPages').then((m) => ({ default: m.SubPages })));
 import { AuthorBox } from './AuthorBox';
@@ -171,6 +172,7 @@ export default function App() {
         <main className="flex-1">
           {currentPath === '/' ? (
             <>
+              <HomeBentoHub onNavigate={handleNavigate} />
               <CalculatorWorkspace
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
