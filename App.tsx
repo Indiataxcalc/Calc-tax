@@ -3,7 +3,6 @@ import { Header, CalculatorTab, TdsSubTab } from './Header';
 import { CalculatorWorkspace } from './CalculatorWorkspace';
 import { PillarSeoSection } from './PillarSeoSection';
 import { HomeBentoHub } from './HomeBentoHub';
-import { ClusterLinksGrid } from './ClusterLinksGrid';
 const SubPages = lazy(() => import('./SubPages').then((m) => ({ default: m.SubPages })));
 import { AuthorBox } from './AuthorBox';
 import { Footer } from './Footer';
@@ -180,7 +179,6 @@ export default function App() {
                 onTdsSubTabChange={setTdsSubTab}
                 onNavigate={handleNavigate}
               />
-              <ClusterLinksGrid onNavigate={handleNavigate} />
               <PillarSeoSection onNavigate={handleNavigate} />
             </>
           ) : (
