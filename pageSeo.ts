@@ -130,6 +130,7 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     keywords:
       'form 15g pf withdrawal, form 121 income tax act 2025, form 15g new name form 121, sbi form 15g online, yono sbi form 121, section 393(6) declaration',
     ogType: 'article',
+    ogImage: `${SITE_URL}/assets/form-15g-pf-withdrawal-feature.jpg`,
     schemaType: 'Article',
   },
   '/tds-rates-2026-27': {

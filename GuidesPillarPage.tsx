@@ -32,6 +32,7 @@ export const PF_TAX_PILLAR_POSTS: PillarPostItem[] = [
     readTime: '7 min read · Updated Dec 2026',
     summary:
       'Complete guide to Form 15G for PF withdrawal (now merged into Form 121 under Section 393(6)) and FD interest in SBI, YONO & other banks to avoid 10% TDS.',
+    image: '/assets/form-15g-pf-withdrawal-feature.webp',
   },
   {
     slug: '/tds-rates-2026-27',

@@ -24,6 +24,8 @@ const ROOT_STATIC_FILES = [
 const ASSET_IMAGES = [
   'epf-withdrawal-feature.jpg',
   'epf-withdrawal-feature.webp',
+  'form-15g-pf-withdrawal-feature.jpg',
+  'form-15g-pf-withdrawal-feature.webp',
   'rent-tax-calculator-2027.webp',
   'tds-new-regime-2027.webp',
   'IMG_20241112_153310217_HDR_AE_86169a88.jpg',

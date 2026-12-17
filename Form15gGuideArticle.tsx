@@ -67,6 +67,7 @@ const ARTICLE_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'How to Fill Form 15G for PF Withdrawal (Now Form 121): Complete Guide for PF & FD TDS',
+  image: 'https://calctax.in/assets/form-15g-pf-withdrawal-feature.jpg',
   description:
     'Step-by-step guide on how to fill Form 15G for PF withdrawal (now merged into Form 121 under Section 393(6) of the Income-tax Act, 2025), how it works for FD interest in SBI/YONO and other banks, eligibility, mistakes to avoid, and FAQs.',
   dateModified: '2026-12-17',
@@ -147,6 +148,23 @@ export const Form15gGuideArticle: React.FC<Form15gGuideArticleProps> = ({
       {/* Main Body of Content (Verbatim) */}
       <div className="bg-white border border-violet-200/80 rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(109,40,217,0.05)]">
         <div className="px-6 sm:px-8 py-6 space-y-8 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+          {/* Feature Image (AI-Generated Disclosure + SEO Caption) */}
+          <figure className="overflow-hidden rounded-xl border border-violet-200/80 bg-violet-50/40">
+            <img
+              src="/assets/form-15g-pf-withdrawal-feature.webp"
+              alt="How to fill Form 15G for PF withdrawal (now Form 121) – AI-generated illustration showing Form 15G, PAN card, and EPF No TDS exemption"
+              width={1200}
+              height={675}
+              loading="eager"
+              decoding="async"
+              className="w-full h-auto object-cover block"
+            />
+            <figcaption className="px-4 py-2.5 text-xs sm:text-[13px] text-slate-600 bg-slate-50/90 border-t border-violet-100 leading-snug">
+              <strong>AI-generated illustration:</strong> How to fill Form 15G for PF withdrawal (now Form 121) to claim
+              EPF &amp; FD TDS exemption and avoid 10% No TDS deduction with a valid PAN card.
+            </figcaption>
+          </figure>
+
           {/* Intro */}
           <p className="text-slate-800 text-[15px] sm:text-[17px] leading-relaxed">
             Many people lose 10% of their PF or FD interest to{' '}
