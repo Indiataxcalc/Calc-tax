@@ -123,12 +123,12 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/form-15g-pf-withdrawal': {
     path: '/form-15g-pf-withdrawal',
-    breadcrumbLabel: 'Form 15G & 15H Guide',
-    title: 'Form 15G & 15H Guide for PF Withdrawal & FD Interest – Save 10% TDS | calctax.in',
+    breadcrumbLabel: 'Form 15G / Form 121 Guide',
+    title: 'How to Fill Form 15G for PF Withdrawal (Now Form 121): Complete Guide for PF & FD TDS | calctax.in',
     description:
-      'Demo SEO: Learn how to fill and submit Form 15G (below 60) and Form 15H (senior citizens) to stop 10% TDS on premature EPF withdrawal and bank FD interest.',
+      'Step-by-step guide to filling Form 15G for PF withdrawal (now Form 121 under Section 393(6) of the Income-tax Act, 2025) and FD interest in SBI, YONO, and other banks.',
     keywords:
-      'form 15g pf withdrawal, form 15h senior citizen, how to avoid tds on pf and fd, section 192a form 15g',
+      'form 15g pf withdrawal, form 121 income tax act 2025, form 15g new name form 121, sbi form 15g online, yono sbi form 121, section 393(6) declaration',
     ogType: 'article',
     schemaType: 'Article',
   },

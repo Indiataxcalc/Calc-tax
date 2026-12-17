@@ -27,11 +27,11 @@ export const PF_TAX_PILLAR_POSTS: PillarPostItem[] = [
   },
   {
     slug: '/form-15g-pf-withdrawal',
-    title: 'Form 15G & 15H Guide for PF & FD',
-    badge: 'TDS Exemption',
-    readTime: '5 min read · FY 2026-27',
+    title: 'How to Fill Form 15G for PF Withdrawal (Now Form 121)',
+    badge: 'Form 121 · TDS Exemption',
+    readTime: '7 min read · Updated Dec 2026',
     summary:
-      'How to fill and submit Form 15G (below 60) and Form 15H (senior citizens) to avoid 10% TDS on premature EPF withdrawal and bank fixed deposit interest.',
+      'Complete guide to Form 15G for PF withdrawal (now merged into Form 121 under Section 393(6)) and FD interest in SBI, YONO & other banks to avoid 10% TDS.',
   },
   {
     slug: '/tds-rates-2026-27',

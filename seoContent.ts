@@ -282,7 +282,7 @@ export const CLUSTER_ARTICLES: ClusterArticle[] = [
   },
   {
     slug: '/form-15g-pf-withdrawal',
-    title: 'Form 15G & 15H Guide for PF & FD TDS',
+    title: 'How to Fill Form 15G for PF Withdrawal (Now Form 121): Complete Guide for PF & FD TDS',
     targetKeyword: 'form 15g for pf withdrawal',
     category: 'Compliance Guide',
     summary:
