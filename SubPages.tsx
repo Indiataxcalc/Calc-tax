@@ -727,31 +727,53 @@ const RentTaxBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
 };
 
 
+const HRA_TOC_ITEMS = [
+  { id: 'what-is-hra', label: 'What Is HRA, and What Is the Percentage of HRA on Basic Salary?' },
+  { id: 'hra-section-old-new', label: 'HRA Exemption Section: Old and New Act' },
+  { id: 'hra-formula', label: 'HRA Calculation Formula (Old Tax Regime)' },
+  { id: 'metro-cities-50', label: 'Which Cities Get the 50% Limit?' },
+  { id: 'hra-monthly-steps', label: 'How to Calculate HRA in Salary Per Month (Step by Step)' },
+  { id: 'hra-example-private', label: 'How to Calculate HRA With Example (Private Company)' },
+  { id: 'hra-7th-pay-central', label: 'HRA Calculation 7th Pay Commission: Central Government Employees' },
+  { id: 'hra-state-govt', label: 'How to Calculate HRA for State Government Employees' },
+  { id: 'hra-sbi-bank', label: 'HRA Exemption Calculator SBI: What Bank Employees Should Know' },
+  { id: 'hra-excel', label: 'How to Calculate HRA in Excel' },
+  { id: 'hra-rules-docs', label: 'Rules and Documents You Need' },
+  { id: 'hra-new-regime', label: 'HRA and the New Tax Regime' },
+  { id: 'hra-mistakes', label: 'Mistakes to Avoid' },
+  { id: 'hra-faqs', label: 'FAQs: HRA Problems and Fixes' },
+];
+
 const HRA_FAQS = [
   {
-    question: '1. How do I use this HRA exemption calculator online?',
+    question: '1. My rent is less than 10% of my salary. Will I get any exemption?',
     answer:
-      'Select Monthly or Annual, enter your Basic Salary, type your DA % and HRA % (the rupee amounts calculate automatically, or switch to ₹ Amount if you know exact numbers), enter your Actual Rent Paid, choose Metro or Non-Metro, and click Calculate.',
+      'No. Rent minus 10% of salary comes to zero, and the lowest-of-three rule makes your exemption nil. In that case the whole HRA is taxable.',
   },
   {
-    question: '2. Is HRA exemption available under the New Tax Regime?',
+    question: '2. My employer did not consider HRA in my TDS. How do I fix it?',
     answer:
-      'No. House Rent Allowance exemption is available only under the Old Tax Regime. Use this HRA exemption calculator old tax regime tool to see how much tax you save before choosing between the old and new regimes.',
+      'Submit your rent details to payroll through Form 124 as soon as you can. If the year has already closed, you can claim the exemption in your ITR under the old regime, as long as you have rent proof.',
   },
   {
-    question: '3. Which cities count as Metro for 50% HRA?',
+    question: '3. I live in Pune or Bengaluru. Which percentage should I use?',
     answer:
-      'Delhi, Mumbai, Kolkata, and Chennai qualify for the 50% Basic + DA cap. All other cities—including Bengaluru, Hyderabad, Pune, and Gurugram—use the 40% non-metro cap under current income tax rules.',
+      'For FY 2026-27 use 50%. For income earned before 1 April 2026, the older rule of 40% applies.',
   },
   {
-    question: '4. When do I need my landlord’s PAN for HRA?',
+    question: '4. My landlord has no PAN, or refuses to share it. What now?',
     answer:
-      'If your annual rent exceeds ₹1,00,000 (₹8,333 per month), you must provide your landlord’s PAN to your employer along with rent receipts or a rent agreement.',
+      'If the annual rent is above ₹1 lakh, the employer normally needs the PAN. Ask the landlord for a written declaration that he has no PAN, along with his name and address, and check with HR whether it is accepted.',
   },
   {
-    question: '5. Can I claim HRA if I pay rent to my parents?',
+    question: '5. I changed city or job mid-year. How do I calculate HRA?',
     answer:
-      'Yes, provided it is a genuine tenancy with a written rent agreement, monthly bank transfers, and your parents report the rental income in their own Income Tax Return.',
+      'Work out each period separately, with the salary, HRA, rent and city of that period. Then add the exemptions together.',
+  },
+  {
+    question: '6. Can I claim HRA if I pay rent to my parents?',
+    answer:
+      'Yes, if it is real rent. Keep a written agreement, pay by bank transfer each month, and make sure your parents show the income in their own ITR.',
   },
 ];
 
@@ -762,11 +784,19 @@ const HraGuideBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
     e.preventDefault();
     onNavigate(path, tool, sub);
   };
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   const linkCls = 'text-violet-700 font-medium hover:underline underline-offset-2';
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-8">
       <div className="bg-white border border-violet-200/80 rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(109,40,217,0.05)]">
+        {/* Title Banner (As It Is) */}
         <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-violet-100 bg-gradient-to-r from-violet-50/80 via-white to-violet-50/40">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 mb-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">
@@ -785,98 +815,302 @@ const HraGuideBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
           </h2>
         </div>
 
-        <div className="px-6 sm:px-8 py-6 space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
-          <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
-            Our <strong>HRA exemption calculator</strong> makes it effortless to find how much of your House Rent
-            Allowance is tax-free. Whether you are checking your payslip or planning your{' '}
-            <a href="/tds-on-salary-calculator" onClick={(e) => nav(e, '/tds-on-salary-calculator', 'tds', 'salary')} className={linkCls}>
-              monthly salary TDS
-            </a>
-            , this <strong>income tax HRA exemption calculator</strong> automatically converts your DA % and HRA % into
-            rupee amounts so you don&apos;t have to do manual math.
-          </p>
-
-          <section className="space-y-3">
-            <h3 className="font-display text-xl font-bold text-slate-900">
-              Step-by-Step: How to Use This HRA Exemption Calculator Online
+        <div className="px-6 sm:px-8 py-6 space-y-7 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+          {/* Table of Contents (Immediately After Title) */}
+          <nav
+            aria-label="Table of Contents"
+            className="bg-violet-50/70 border border-violet-200 rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(109,40,217,0.04)]"
+          >
+            <h3 className="font-display font-bold text-violet-900 text-base sm:text-lg mb-3">
+              Table of Contents
             </h3>
-            <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-[15px] bg-violet-50/60 border border-violet-200 rounded-xl py-4 pr-4">
-              <li>
-                <strong>Choose Monthly or Annual:</strong> Pick <em>Monthly</em> if you are reading your monthly
-                payslip, or <em>Annual</em> if you are reading your yearly CTC breakup.
-              </li>
-              <li>
-                <strong>Enter Your Basic Salary:</strong> Type your Basic Pay from your salary slip.
-              </li>
-              <li>
-                <strong>Enter DA % (or ₹ Amount):</strong> Just enter your Dearness Allowance percentage (e.g.,{' '}
-                <code>0%</code> or <code>50%</code> of Basic). The calculator automatically computes the DA rupee
-                amount. You can also switch to <em>₹ Amount</em> anytime.
-              </li>
-              <li>
-                <strong>Enter HRA % (or ₹ Amount):</strong> Type the HRA percentage mentioned in your offer letter
-                (usually <code>40%</code> or <code>50%</code> of Basic). The exact HRA amount appears automatically.
-              </li>
-              <li>
-                <strong>Enter Rent Paid &amp; City Type:</strong> Type your actual rent paid and select{' '}
-                <strong>Metro</strong> (Delhi, Mumbai, Kolkata, Chennai) or <strong>Non-Metro</strong>, then press{' '}
-                <strong>Calculate</strong>.
-              </li>
+            <ol className="list-decimal pl-5 space-y-1.5 text-sm sm:text-[15px] text-slate-700">
+              {HRA_TOC_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => scrollToSection(e, item.id)}
+                    className="text-violet-800 hover:text-violet-950 hover:underline underline-offset-2 font-medium transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          {/* Intro & Quick Answer */}
+          <div className="space-y-4">
+            <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
+              Rent takes a big bite out of most salaries, and House Rent Allowance (HRA) is one of the few ways to get
+              some of that back as tax savings. The catch is that HRA is only partly tax-free, and many people either
+              under-claim or put a wrong number in their declaration. Here is the HRA calculation formula, worked
+              examples for private, central government and state government employees, and an Excel method. Our{' '}
+              <a
+                href="/hra-exemption-calculator"
+                onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')}
+                className={linkCls}
+              >
+                HRA exemption calculator
+              </a>{' '}
+              does the same math in a few seconds.
+            </p>
+
+            <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 sm:p-5 text-sm sm:text-[15px] text-emerald-950">
+              <strong>Quick answer:</strong> under the old regime, tax-free HRA is the lowest of three amounts: HRA
+              you actually get, 50% or 40% of (Basic + DA), and rent paid minus 10% of (Basic + DA).
+            </div>
+          </div>
+
+          <section id="what-is-hra" className="scroll-mt-24 space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              What Is HRA, and What Is the Percentage of HRA on Basic Salary?
+            </h3>
+            <p>
+              HRA is a part of your salary meant for rent. No law fixes how much your employer must give. Most private
+              companies pay 40% to 50% of basic, and the exact figure sits in your offer letter. What the Income Tax
+              Department fixes is how much of it can be tax-free.
+            </p>
+          </section>
+
+          <section id="hra-section-old-new" className="scroll-mt-24 space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              HRA Exemption Section: Old and New Act
+            </h3>
+            <p>
+              Until now this was Section 10(13A). Under the Income-tax Act 2025, it sits in{' '}
+              <strong>Section 11</strong>, read with Schedule III (Table Sl. No. 11) and rule 279 of the Income-tax
+              Rules 2026. Your ITR for FY 2025-26 still follows the old Act. The new section numbers matter from Tax
+              Year 2026-27, and they will start showing on your payslip and Form 130.
+            </p>
+          </section>
+
+          <section id="hra-formula" className="scroll-mt-24 space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              HRA Calculation Formula (Old Tax Regime)
+            </h3>
+            <p>
+              Whether you use an HRA exemption calculator for the old tax regime or a pen, the rule is the same. Your
+              exempt HRA is the lowest of:
+            </p>
+            <ol className="list-decimal pl-5 space-y-2 bg-violet-50/60 border border-violet-200 rounded-xl py-4 pr-4 text-sm sm:text-[15px]">
+              <li>HRA actually received</li>
+              <li>50% of salary (metro) or 40% (non-metro)</li>
+              <li>Rent paid minus 10% of salary</li>
+            </ol>
+            <p>
+              Here, &ldquo;salary&rdquo; means Basic plus DA (if DA counts for retirement benefits) plus commission
+              that is a fixed percentage of turnover. Allowances and bonus are not included. Whatever is left after
+              the exemption is added to your taxable income.
+            </p>
+            <p>
+              If you need an HRA calculation formula PDF for your HR team, use your browser&apos;s Print option on
+              this page and save it as a PDF.
+            </p>
+          </section>
+
+          <section id="metro-cities-50" className="scroll-mt-24 space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              Which Cities Get the 50% Limit?
+            </h3>
+            <p>
+              The metro list has grown. The eight cities are <strong>Mumbai, Kolkata, Delhi, Chennai, Hyderabad,
+              Pune, Ahmedabad and Bengaluru</strong>. A house anywhere else is held to 40%. Be careful with older
+              blogs and calculators, as many still show only four metros.
+            </p>
+          </section>
+
+          <section id="hra-monthly-steps" className="scroll-mt-24 space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              How to Calculate HRA in Salary Per Month (Step by Step)
+            </h3>
+            <ol className="list-decimal pl-5 space-y-2 bg-slate-50/80 border border-slate-200/80 rounded-xl py-4 pr-4 text-sm sm:text-[15px]">
+              <li>Note your monthly Basic and DA from the payslip.</li>
+              <li>Add them to get &ldquo;salary&rdquo;.</li>
+              <li>Note the HRA you receive per month.</li>
+              <li>Calculate 50% or 40% of salary, depending on your city.</li>
+              <li>Calculate rent minus 10% of salary.</li>
+              <li>The lowest of the three is your tax-free HRA. The rest is taxable.</li>
             </ol>
           </section>
 
-          <section className="space-y-3">
+          <section id="hra-example-private" className="scroll-mt-24 space-y-4">
             <h3 className="font-display text-xl font-bold text-slate-900">
-              HRA Exemption Calculator Income Tax Formula (Old Tax Regime)
+              How to Calculate HRA With Example (Private Company)
+            </h3>
+
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 space-y-2">
+              <h4 className="font-display font-bold text-slate-900">
+                Example 1: Bengaluru, rent ₹18,000
+              </h4>
+              <p className="text-sm sm:text-[15px]">Basic ₹40,000, DA nil, HRA ₹16,000.</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm sm:text-[15px]">
+                <li>Actual HRA: ₹16,000</li>
+                <li>50% of salary: ₹20,000</li>
+                <li>Rent − 10% of salary: ₹18,000 − ₹4,000 = ₹14,000</li>
+              </ul>
+              <p className="text-sm sm:text-[15px]">
+                Exempt HRA is <strong>₹14,000 a month</strong> (₹1,68,000 a year). The remaining ₹2,000 a month is
+                taxable.
+              </p>
+            </div>
+
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 space-y-2">
+              <h4 className="font-display font-bold text-slate-900">
+                Example 2: Jaipur (non-metro), rent ₹9,000
+              </h4>
+              <p className="text-sm sm:text-[15px]">Basic ₹30,000, HRA ₹12,000.</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm sm:text-[15px]">
+                <li>Actual HRA: ₹12,000</li>
+                <li>40% of salary: ₹12,000</li>
+                <li>Rent − 10% of salary: ₹9,000 − ₹3,000 = ₹6,000</li>
+              </ul>
+              <p className="text-sm sm:text-[15px]">
+                Exempt HRA is <strong>₹6,000</strong>, and ₹6,000 gets taxed. This is the usual story for private
+                employees: low rent compared to HRA means a part of HRA is taxable.
+              </p>
+            </div>
+          </section>
+
+          <section id="hra-7th-pay-central" className="scroll-mt-24 space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              HRA Calculation 7th Pay Commission: Central Government Employees
             </h3>
             <p>
-              If you use an <strong>HRA exemption calculator old tax regime</strong> tool, your tax-free HRA is the{' '}
-              <strong>lowest</strong> of these three amounts:
+              For central government staff, HRA is paid as a percentage of basic pay based on the city class, and it
+              is separate from the tax exemption. The rates were set at 24%, 16% and 8% for X, Y and Z cities, to be
+              revised to 27%, 18% and 9% when DA crosses 25%, and to 30%, 20% and 10% when DA crosses 50%. With DA
+              now above 50%, the 30%, 20% and 10% rates apply, with a minimum HRA of ₹5,400, ₹3,600 and ₹1,800 for X,
+              Y and Z cities.
             </p>
-            <ul className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 sm:p-5 space-y-2 text-sm sm:text-[15px]">
-              <li>
-                <strong>1. Actual HRA received</strong> from your employer
-              </li>
-              <li>
-                <strong>2. Salary Cap:</strong> 50% of (Basic + DA) for Metro cities, or 40% for Non-Metro cities
-              </li>
-              <li>
-                <strong>3. Excess Rent Paid:</strong> Actual rent paid minus 10% of (Basic + DA)
-              </li>
-            </ul>
             <p>
-              Remember that this <strong>HRA exemption calculator income tax</strong> benefit applies only when you opt
-              for the Old Tax Regime. Under the{' '}
-              <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className={linkCls}>
-                New Tax Regime
-              </a>
-              , HRA exemption is not available, though you get lower slab rates and a ₹75,000 standard deduction.
+              X cities have a population of 50 lakh or more, Y cities 5 to 50 lakh, and Z below 5 lakh. Check the
+              official city list for your posting.
+            </p>
+
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 space-y-2">
+              <h4 className="font-display font-bold text-slate-900">
+                Example 3: Delhi (X city), Level 10
+              </h4>
+              <p className="text-sm sm:text-[15px]">Basic pay ₹56,100. Let us assume DA is 55% (₹30,855).</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm sm:text-[15px]">
+                <li>HRA at 30%: ₹16,830</li>
+                <li>50% of (Basic + DA = ₹86,955): ₹43,477</li>
+                <li>Rent ₹30,000 − 10% of salary (₹8,696): ₹21,304</li>
+              </ul>
+              <p className="text-sm sm:text-[15px]">
+                The lowest is <strong>₹16,830</strong>, so the full HRA is exempt if the rent is high enough. Use your
+                actual DA from the payslip.
+              </p>
+            </div>
+
+            <p>
+              Railway employees fall under the same central government HRA rules, so the HRA calculation formula for
+              Railway is the same: city class, percentage, minimum floor, then the least-of-three test for tax.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h3 className="font-display text-xl font-bold text-slate-900">Quick Example</h3>
+          <section id="hra-state-govt" className="scroll-mt-24 space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              How to Calculate HRA for State Government Employees
+            </h3>
             <p>
-              Suppose your monthly Basic Salary is ₹55,000, DA is 0%, HRA is 40% (₹22,000), and you pay ₹20,000 rent in
-              Mumbai (Metro):
+              Each state fixes its own HRA rates, often by city size or district. So the percentage differs from state
+              to state, and your pay order or payslip is the best guide. For tax, the formula remains the same. Use
+              the HRA actually drawn, then apply the three tests.
             </p>
+          </section>
+
+          <section id="hra-sbi-bank" className="scroll-mt-24 space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              HRA Exemption Calculator SBI: What Bank Employees Should Know
+            </h3>
+            <p>
+              People searching for an HRA exemption calculator for SBI are usually bank staff trying to work out the
+              taxable part of HRA. There is no separate SBI rule for the exemption. The bank decides how much HRA you
+              get, and the tax test is the usual one. Enter the HRA, Basic and DA from your SBI payslip, add the rent
+              paid, and pick the city.
+            </p>
+          </section>
+
+          <section id="hra-excel" className="scroll-mt-24 space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              How to Calculate HRA in Excel
+            </h3>
+            <p>
+              Set up these columns: B = Basic, C = DA, D = HRA received, E = Rent paid, F = City (&ldquo;Metro&rdquo;
+              or &ldquo;Other&rdquo;). Then use this formula for monthly exempt HRA:
+            </p>
+            <pre className="p-3.5 rounded-lg bg-slate-900 text-violet-100 text-xs overflow-x-auto font-mono leading-relaxed">
+              =MIN(D2, IF(F2="Metro",0.5,0.4)*(B2+C2), MAX(0,E2-0.1*(B2+C2)))
+            </pre>
+            <p>
+              For the taxable HRA, use <code className="px-1.5 py-0.5 rounded bg-violet-100 text-violet-900 font-mono text-xs">=D2-(that cell)</code>.
+              Multiply by 12 for the year. If you moved house or city mid-year, calculate each period separately.
+            </p>
+          </section>
+
+          <section id="hra-rules-docs" className="scroll-mt-24 space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              Rules and Documents You Need
+            </h3>
             <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
-              <li>Actual HRA received: ₹22,000/month</li>
-              <li>50% of Basic + DA: ₹27,500/month</li>
-              <li>Rent paid − 10% of Basic: ₹20,000 − ₹5,500 = <strong>₹14,500/month</strong></li>
+              <li>Rent receipts or agreement. Keep them for the whole year.</li>
+              <li>
+                Landlord&apos;s PAN if the annual rent is above ₹1,00,000 (₹8,333 a month). If monthly rent is above
+                ₹50,000, also check our{' '}
+                <a
+                  href="/tds-on-rent-calculator"
+                  onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')}
+                  className={linkCls}
+                >
+                  Rent Tax Calculator
+                </a>
+                .
+              </li>
+              <li>
+                Relationship disclosure. The new Income Tax Rules, 2026 require you to disclose your relationship with
+                the landlord.
+              </li>
+              <li>Bank transfers are the cleanest proof, especially for rent paid to family.</li>
             </ul>
+          </section>
+
+          <section id="hra-new-regime" className="scroll-mt-24 space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              HRA and the New Tax Regime
+            </h3>
             <p>
-              The lowest of the three is <strong>₹14,500/month</strong> (₹1,74,000/year), which is completely exempt
-              from income tax. If your monthly rent exceeds ₹50,000, also check our{' '}
-              <a href="/tds-on-rent-calculator" onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')} className={linkCls}>
-                Rent Tax Calculator India 2027
+              No HRA exemption is available in the new regime. You get the ₹75,000 standard deduction and lower slabs
+              instead. If your rent is high, compare both regimes before choosing. Our{' '}
+              <a
+                href="/tds-calculator"
+                onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')}
+                className={linkCls}
+              >
+                TDS calculator
               </a>{' '}
-              to verify 2% rent TDS compliance.
+              makes this easy. If your salary has no HRA component at all, a rent deduction under Section 80GG may
+              help in the old regime, subject to its conditions.
             </p>
           </section>
 
-          <section className="space-y-3 pt-1">
-            <h3 className="font-display text-xl font-bold text-slate-900">Frequently Asked Questions</h3>
+          <section id="hra-mistakes" className="scroll-mt-24 space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              Mistakes to Avoid
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+              <li>Using only Basic and forgetting DA in &ldquo;salary&rdquo;.</li>
+              <li>Treating Bengaluru, Pune, Hyderabad or Ahmedabad as non-metro for FY 2026-27.</li>
+              <li>Claiming HRA without rent proof.</li>
+              <li>Forgetting that the new regime allows no HRA.</li>
+            </ul>
+          </section>
+
+          <section id="hra-faqs" className="scroll-mt-24 space-y-3 pt-1">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              FAQs: HRA Problems and Fixes
+            </h3>
             <div className="border border-violet-200/80 rounded-xl divide-y divide-violet-100">
               {HRA_FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
@@ -907,6 +1141,23 @@ const HraGuideBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
               })}
             </div>
           </section>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <Info className="w-4 h-4 text-violet-700 shrink-0 mt-0.5" />
+            <p>
+              <strong>Last updated: December 2026.</strong> Written for calctax.in. Rules change, so please confirm
+              with the{' '}
+              <a
+                href="https://www.incometaxindia.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkCls}
+              >
+                Income Tax Department
+              </a>{' '}
+              before filing.
+            </p>
+          </div>
 
           <div className="pt-2 border-t border-violet-100">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
