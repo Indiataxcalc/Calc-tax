@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Building2,
+  Calculator,
   CreditCard,
   Home,
   IndianRupee,
+  Newspaper,
   Percent,
   PiggyBank,
 } from 'lucide-react';
@@ -14,7 +16,7 @@ interface HomeBentoHubProps {
   onNavigate: (path: string, tool?: CalculatorTab, tdsSubTab?: TdsSubTab) => void;
 }
 
-type ToolFilter = 'all' | 'salary' | 'tds-rent' | 'epf' | 'charts';
+type ToolFilter = 'all' | 'salary' | 'tds-rent' | 'epf' | '8cpc' | 'charts';
 
 interface BentoToolCard {
   id: string;
@@ -35,6 +37,7 @@ const FILTER_TABS: Array<{ id: ToolFilter; label: string }> = [
   { id: 'salary', label: 'Salary & Income' },
   { id: 'tds-rent', label: 'TDS & Rent' },
   { id: 'epf', label: 'EPF & Savings' },
+  { id: '8cpc', label: '8CPC' },
   { id: 'charts', label: 'Tax Charts' },
 ];
 
@@ -100,6 +103,26 @@ const BENTO_TOOLS: BentoToolCard[] = [
     icon: PiggyBank,
   },
   {
+    id: '8cpc-calculator',
+    title: '8CPC Calculator',
+    badge: 'NEW · 2027',
+    description:
+      '8th Pay Commission Salary Calculator 2027 with Pay Level, MSP, HRA, TA & fitment factor.',
+    path: '/8cpc-calculator',
+    categories: ['all', 'salary', '8cpc'],
+    icon: Calculator,
+  },
+  {
+    id: '8cpc-news',
+    title: '8 CPC Latest News',
+    badge: '8CPC Hub',
+    description:
+      '8th Pay Commission tools, updates & official announcements in one place.',
+    path: '/8cpc',
+    categories: ['all', '8cpc'],
+    icon: Newspaper,
+  },
+  {
     id: 'tds-rates',
     title: 'TDS Rates Chart',
     badge: 'Updated for 2026',
@@ -147,7 +170,7 @@ export const HomeBentoHub: React.FC<HomeBentoHubProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-6 space-y-8 sm:space-y-10">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-6 space-y-8 sm:space-y-10">
       {/* Compact Centered Hero */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 leading-[1.15]">
@@ -186,7 +209,7 @@ export const HomeBentoHub: React.FC<HomeBentoHubProps> = ({ onNavigate }) => {
       </div>
 
       {/* 3-Column Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {visibleTools.map((card) => {
           const Icon = card.icon;
           if (card.featured && activeFilter === 'all') {

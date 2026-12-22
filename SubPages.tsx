@@ -7,6 +7,8 @@ import { EpfWithdrawalGuideArticle } from './EpfWithdrawalGuideArticle';
 import { Form15gGuideArticle } from './Form15gGuideArticle';
 import { LegalAndInfoPages } from './LegalAndInfoPages';
 import { GuidesPillarPage } from './GuidesPillarPage';
+import { EightCpcPillarPage } from './EightCpcPillarPage';
+import { EightCpcCalculator } from './EightCpcCalculator';
 
 interface SubPagesProps {
   path: string;
@@ -1293,6 +1295,14 @@ export const SubPages: React.FC<SubPagesProps> = ({
   // PF & Tax Guides Pillar Hub (/guides)
   if (path === '/guides') {
     return <GuidesPillarPage onNavigate={onNavigate} />;
+  }
+
+  // 8th Pay Commission Pillar Hub (/8cpc) & Calculator Cluster (/8cpc-calculator)
+  if (path === '/8cpc') {
+    return <EightCpcPillarPage onNavigate={onNavigate} />;
+  }
+  if (path === '/8cpc-calculator') {
+    return <EightCpcCalculator onNavigate={onNavigate} />;
   }
 
   // AdSense-Ready SEO Trust & Legal Pages (/about-us, /contact-us, /disclaimer, /privacy-policy, /terms-and-conditions)

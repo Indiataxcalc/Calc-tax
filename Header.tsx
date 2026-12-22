@@ -61,13 +61,18 @@ const CALCULATOR_MENU_LINKS: Array<{
 
 export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [cpcOpen, setCpcOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const cpcDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setToolsOpen(false);
+      }
+      if (cpcDropdownRef.current && !cpcDropdownRef.current.contains(e.target as Node)) {
+        setCpcOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutside);
@@ -83,11 +88,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setToolsOpen(false);
+    setCpcOpen(false);
     setMobileMenuOpen(false);
     onNavigate(path, tool, tdsSubTab);
   };
 
   const isCalculatorRoute = CALCULATOR_MENU_LINKS.some((item) => item.path === currentPath);
+  const is8CpcRoute = currentPath === '/8cpc' || currentPath === '/8cpc-calculator';
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-violet-200/80 shadow-[0_1px_2px_rgba(109,40,217,0.04)]">
@@ -159,6 +166,52 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
                     <div className="text-xs text-slate-500 mt-0.5">{item.sublabel}</div>
                   </a>
                 ))}
+              </div>
+            )}
+          </div>
+
+          <div className="relative" ref={cpcDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setCpcOpen((prev) => !prev)}
+              aria-expanded={cpcOpen}
+              className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 rounded ${
+                is8CpcRoute ? 'text-violet-700 font-semibold' : ''
+              }`}
+            >
+              <span>8cpc</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-150 ${cpcOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {cpcOpen && (
+              <div
+                className="absolute left-0 mt-2 w-64 bg-white border border-violet-200 rounded-xl shadow-lg shadow-violet-900/10 py-1.5 z-50"
+                role="menu"
+              >
+                <a
+                  href="/8cpc"
+                  role="menuitem"
+                  onClick={(e) => handleLinkClick(e, '/8cpc')}
+                  className={`block w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-violet-50 hover:text-violet-700 ${
+                    currentPath === '/8cpc' ? 'bg-violet-50/90 text-violet-800' : 'text-slate-800'
+                  }`}
+                >
+                  <div className="font-semibold">8 CPC Latest News</div>
+                  <div className="text-xs text-slate-500 mt-0.5">8th Pay Commission Hub &amp; updates</div>
+                </a>
+                <a
+                  href="/8cpc-calculator"
+                  role="menuitem"
+                  onClick={(e) => handleLinkClick(e, '/8cpc-calculator')}
+                  className={`block w-full text-left px-4 py-2.5 text-sm border-t border-violet-100/80 transition-colors hover:bg-violet-50 hover:text-violet-700 ${
+                    currentPath === '/8cpc-calculator' ? 'bg-violet-50/90 text-violet-800' : 'text-slate-800'
+                  }`}
+                >
+                  <div className="font-semibold">8CPC Calculator</div>
+                  <div className="text-xs text-slate-500 mt-0.5">8th Pay Commission Salary Calculator 2027</div>
+                </a>
               </div>
             )}
           </div>
@@ -235,6 +288,24 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
               {item.label}
             </a>
           ))}
+          <a
+            href="/8cpc"
+            onClick={(e) => handleLinkClick(e, '/8cpc')}
+            className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
+              currentPath === '/8cpc' ? 'bg-violet-50 text-violet-800 font-semibold' : 'text-slate-800 hover:bg-violet-50'
+            }`}
+          >
+            8 CPC Latest News
+          </a>
+          <a
+            href="/8cpc-calculator"
+            onClick={(e) => handleLinkClick(e, '/8cpc-calculator')}
+            className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
+              currentPath === '/8cpc-calculator' ? 'bg-violet-50 text-violet-800 font-semibold' : 'text-slate-800 hover:bg-violet-50'
+            }`}
+          >
+            8CPC Calculator (2027)
+          </a>
           <a
             href="/tds-rates-2026-27"
             onClick={(e) => handleLinkClick(e, '/tds-rates-2026-27')}

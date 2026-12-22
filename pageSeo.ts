@@ -167,6 +167,28 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     ogImage: `${SITE_URL}/assets/epf-withdrawal-feature.jpg`,
     schemaType: 'WebPage',
   },
+  '/8cpc': {
+    path: '/8cpc',
+    breadcrumbLabel: '8 CPC Latest News',
+    title: '8 CPC Latest News & 8th Pay Commission Tools | calctax.in',
+    description:
+      '8 CPC Latest News hub on calctax.in featuring the 8th Pay Commission Salary Calculator 2027 and future 8CPC updates for central government and defence employees.',
+    keywords:
+      '8 cpc latest news, 8th pay commission news, 8cpc hub, 8th pay commission calculator india',
+    ogType: 'website',
+    schemaType: 'WebPage',
+  },
+  '/8cpc-calculator': {
+    path: '/8cpc-calculator',
+    breadcrumbLabel: '8CPC Calculator',
+    title: '8th Pay Commission Salary Calculator 2027 (8CPC Calculator) | calctax.in',
+    description:
+      'Calculate expected 8th Pay Commission salary using 7th CPC Pay Level (1–18), filtered Basic Pay, Defence MSP, HRA (X/Y/Z/0%), auto-filled TA, pension scheme, and fitment factor.',
+    keywords:
+      '8th pay commission salary calculator 2027, 8cpc calculator, 7th cpc pay matrix fitment factor calculator, defence msp 8cpc calculator',
+    ogType: 'website',
+    schemaType: 'WebApplication',
+  },
   '/about-us': {
     path: '/about-us',
     breadcrumbLabel: 'About Us',
