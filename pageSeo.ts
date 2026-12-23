@@ -43,12 +43,12 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/tds-calculator': {
     path: '/tds-calculator',
-    breadcrumbLabel: 'TDS Calculator New Tax Regime India 2027',
-    title: 'TDS Calculator New Tax Regime India 2027 | FY 2026-27 Salary TDS',
+    breadcrumbLabel: 'TDS Calculator on Salary FY 2026-27',
+    title: 'TDS Calculator on Salary FY 2026-27: New Regime Monthly TDS',
     description:
-      'Calculate monthly salary TDS under the new tax regime for FY 2026-27 (AY 2027-28). Free estimate with slab rates, rebate, and worked example.',
+      'Calculate monthly TDS on salary under the new tax regime for FY 2026-27. Slabs, rebate, Section 392, examples, Excel formula and 7 FAQs.',
     keywords:
-      'tds calculator new tax regime india 2027, fy 2026-27 salary tds, section 392 tds, new tax regime slabs 2026-27, form 130',
+      'tds calculator on salary fy 2026-27, salary tds calculator, monthly tds calculator new tax regime, section 392 tds, tds calculator excel formula, form 130',
     ogType: 'website',
     ogImage: `${SITE_URL}/assets/tds-new-regime-2027.webp`,
     schemaType: 'WebApplication',
