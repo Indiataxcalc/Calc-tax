@@ -193,11 +193,11 @@ export const CLUSTER_ARTICLES: ClusterArticle[] = [
   },
   {
     slug: '/tds-on-fd-calculator',
-    title: 'TDS on FD Interest 2027: Limit, Rate & How to Avoid It',
+    title: 'TDS on FD Interest 2027: Limit, Rate, Calculator and How to Avoid It',
     targetKeyword: 'tds on fd interest 2027',
     category: 'Banking & FD',
     summary:
-      'Know the TDS on FD interest limit for FY 2026-27 (₹50,000 general / ₹1,00,000 senior), 10% rate, and how to avoid TDS with Form 15G or 15H.',
+      'Know TDS on FD interest limit for FY 2026-27: ₹50,000 (₹1 lakh seniors), 10% rate, 10 & 20 lakh FD examples, post office rules, Form 121, and refund.',
     readTime: 'Sub Tool',
     linkedTool: 'tds',
     tdsSubTab: 'fd',

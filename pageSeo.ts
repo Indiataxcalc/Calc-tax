@@ -79,11 +79,11 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   '/tds-on-fd-calculator': {
     path: '/tds-on-fd-calculator',
     breadcrumbLabel: 'TDS on FD Interest 2027',
-    title: 'TDS on FD Interest 2027: Limit, Rate & How to Avoid It (FY 2026-27)',
+    title: 'TDS on FD Interest 2027: Limit, Rate, Calculator & Refund',
     description:
-      'Know the TDS on FD interest limit for FY 2026-27, the 10% rate, senior citizen limit, and how to avoid TDS with Form 15G or 15H. Simple guide with examples.',
+      'Know TDS on FD interest limit for FY 2026-27: ₹50,000 (₹1 lakh seniors). 10% rate, 10 & 20 lakh FD examples, post office rules, Form 121, refund.',
     keywords:
-      'tds on fd interest 2027, tds on fd interest limit fy 2026-27, section 393 fd tds, form 15g 15h fd, senior citizen fd tds limit',
+      'tds on fd interest 2027, tds on fd interest limit fy 2026-27, section 393 fd tds, form 121 fd, post office fd tds, senior citizen fd tds limit, tds on 10 lakh fd, tds on 20 lakh fd',
     ogType: 'website',
     schemaType: 'WebApplication',
   },
