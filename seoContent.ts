@@ -236,7 +236,7 @@ export const CLUSTER_ARTICLES: ClusterArticle[] = [
   },
   {
     slug: '/epf-interest-calculator',
-    title: 'EPF Interest Calculator (8.25% FY 2026-27)',
+    title: 'EPF Interest Calculator (FY 2026-27): Calculate Your PF Balance, Interest and Maturity',
     targetKeyword: 'epf interest calculator',
     category: 'Retirement & EPF',
     summary:

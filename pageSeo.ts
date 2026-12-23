@@ -101,11 +101,11 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   '/epf-interest-calculator': {
     path: '/epf-interest-calculator',
     breadcrumbLabel: 'EPF Interest Calculator',
-    title: 'EPF Interest Calculator (8.25% p.a.) & Retirement Corpus – FY 2026-27 | calctax.in',
+    title: 'EPF Interest Calculator 2026-27: PF Maturity & Monthly Calc',
     description:
-      'Demo SEO: Calculate monthly running EPF interest at 8.25% p.a. and project your tax-free PF retirement corpus for FY 2026-27.',
+      'Free EPF interest calculator: check PF balance, one-year interest and maturity with increment. 8.25% rate, Excel method, 7Q and 14B explained.',
     keywords:
-      'epf interest calculator, pf calculator 8.25%, epfo running balance calculator, pf retirement corpus india',
+      'epf interest calculator, pf calculator 8.25%, epf maturity calculator, monthly pf calculator, epf interest calculator excel, epf 7q 14b penalty',
     ogType: 'website',
     schemaType: 'WebApplication',
   },

@@ -5,6 +5,7 @@ import { CalculatorWorkspace } from './CalculatorWorkspace';
 import { CalculatorTab, TdsSubTab } from './Header';
 import { EpfWithdrawalGuideArticle } from './EpfWithdrawalGuideArticle';
 import { Form15gGuideArticle } from './Form15gGuideArticle';
+import { EpfInterestGuideArticle } from './EpfInterestGuideArticle';
 import { LegalAndInfoPages } from './LegalAndInfoPages';
 import { GuidesPillarPage } from './GuidesPillarPage';
 import { EightCpcPillarPage } from './EightCpcPillarPage';
@@ -1231,6 +1232,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
           <EpfWithdrawalGuideArticle onNavigate={onNavigate} showBackButton={false} />
         ) : matchedCluster.slug === '/form-15g-pf-withdrawal' ? (
           <Form15gGuideArticle onNavigate={onNavigate} showBackButton={false} />
+        ) : matchedCluster.slug === '/epf-interest-calculator' ? (
+          <EpfInterestGuideArticle onNavigate={onNavigate} />
         ) : (
           <article className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-6">
             <div className="bg-white border border-violet-200/80 rounded-xl p-6 sm:p-8 space-y-5">

@@ -5,6 +5,7 @@ import {
   RotateCcw,
   Calculator,
   FileDown,
+  FileSpreadsheet,
   ArrowRight,
 } from 'lucide-react';
 import {
@@ -298,6 +299,53 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
     }
   };
 
+  const handleExportEpfCsv = () => {
+    if (!epfResult) return;
+    const esc = (v: string | number) => {
+      const s = String(v);
+      return s.includes(',') || s.includes('"') || s.includes('\n')
+        ? `"${s.replace(/"/g, '""')}"`
+        : s;
+    };
+    const lines: string[] = [
+      ['EPF Interest Calculation — calctax.in', 'FY 2026-27'].map(esc).join(','),
+      ['Interest Rate (EPFO Latest Declared)', `${epfResult.ratePercent}% p.a.`].map(esc).join(','),
+      ['Monthly Employee Contribution (EPF + VPF)', Math.round(epfResult.monthlyEmployeeContrib)].map(esc).join(','),
+      ['Monthly Employer EPF Contribution', Math.round(epfResult.monthlyEmployerEpf)].map(esc).join(','),
+      ['Monthly EPS Redirected', Math.round(epfResult.monthlyEpsRedirected)].map(esc).join(','),
+      ['Annual Employee Contribution', Math.round(epfResult.annualEmployeeContrib)].map(esc).join(','),
+      ['Annual Employer EPF Contribution', Math.round(epfResult.annualEmployerContrib)].map(esc).join(','),
+      ['One-Year Interest Earned (approx.)', Math.round(epfResult.annualInterestEarned)].map(esc).join(','),
+      ['Closing Balance (End of FY)', Math.round(epfResult.closingBalanceFY)].map(esc).join(','),
+      ['Years to Retirement', epfResult.yearsToRetire].map(esc).join(','),
+      ['Total Principal at Retirement', Math.round(epfResult.totalPrincipalAtRetirement)].map(esc).join(','),
+      ['Total Interest at Retirement', Math.round(epfResult.totalInterestAtRetirement)].map(esc).join(','),
+      ['Projected Retirement Corpus', Math.round(epfResult.projectedRetirementCorpus)].map(esc).join(','),
+      '',
+      ['Month', 'Opening Balance (INR)', 'Employee Contribution (INR)', 'Employer EPF Contribution (INR)', 'Closing Balance Before Interest (INR)', 'Monthly Interest (INR)'].map(esc).join(','),
+      ...epfResult.monthlySchedule.map((row) =>
+        [
+          row.month,
+          Math.round(row.opening),
+          Math.round(row.employeeContrib),
+          Math.round(row.employerContrib),
+          Math.round(row.closingBeforeInterest),
+          Math.round(row.monthlyInterest),
+        ].map(esc).join(',')
+      ),
+    ];
+    const csvContent = '\uFEFF' + lines.join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'epf-interest-calculation-calctax.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   const handleDownloadPdf = () => {
     if (activeTab === 'tds' && tdsSubTab === 'salary' && salaryResult) {
       downloadCalculationPdf({
@@ -555,6 +603,16 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   <FileDown className="w-3.5 h-3.5 shrink-0" />
                   <span>PDF</span>
                 </button>
+                {activeTab === 'epf' && epfResult && (
+                  <button
+                    type="button"
+                    onClick={handleExportEpfCsv}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
+                    <span>Excel (CSV)</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -1922,6 +1980,16 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   <FileDown className="w-4 h-4 shrink-0" />
                   <span>PDF</span>
                 </button>
+                {activeTab === 'epf' && epfResult && (
+                  <button
+                    type="button"
+                    onClick={handleExportEpfCsv}
+                    className="min-h-[44px] col-span-3 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <FileSpreadsheet className="w-4 h-4 shrink-0" />
+                    <span>Export to Excel (CSV)</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
