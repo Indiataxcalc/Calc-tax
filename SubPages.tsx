@@ -74,6 +74,44 @@ interface BlogArticleNavProps {
   onNavigate: (path: string, tool?: CalculatorTab, tdsSubTab?: TdsSubTab) => void;
 }
 
+const RENT_TDS_FAQS = [
+  {
+    question: '1. How do I calculate rent TDS?',
+    answer:
+      'Multiply the rent paid in the year by the applicable rate, but only for payments above the monthly threshold. For individuals, the rate is 2% on rent above ₹50,000 per month.',
+  },
+  {
+    question: '2. How do I use the rent tax calculator?',
+    answer:
+      'Enter your monthly rent, salary details, and property type. The tool shows TDS on rent, taxable rental income, and your HRA exemption. Then compare the results with your tax plan.',
+  },
+  {
+    question: '3. Can I get HRA if I pay rent to my parents?',
+    answer:
+      "Yes, if the rent is genuine. Keep a written rent agreement, proof of payment such as bank transfers, and your parents' PAN if the rent exceeds ₹1 lakh per year.",
+  },
+  {
+    question: '4. Is HRA available under the new tax regime?',
+    answer:
+      'No. The HRA exemption is not available under the new regime. You can still claim rent-related deductions only under the old regime.',
+  },
+  {
+    question: '5. How do I pay TDS on rent?',
+    answer:
+      'Deduct the TDS when you pay rent, deposit it with the government using the prescribed challan, and file the quarterly TDS return. Give the landlord Form 16C or the new equivalent.',
+  },
+  {
+    question: '6. What happens if I forget to deduct rent TDS?',
+    answer:
+      'You may have to pay the tax, interest, and penalties. The payment may also be disallowed as a deduction in your return.',
+  },
+  {
+    question: '7. Is rental income taxed if the property is empty for a few months?',
+    answer:
+      'Tax applies on the expected annual rent for the year. If the property is vacant, the rent may be treated as nil, but you must keep records to support this.',
+  },
+];
+
 const RentTaxBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const nav = (e: React.MouseEvent, path: string, tool?: CalculatorTab, sub?: TdsSubTab) => {
@@ -784,6 +822,16 @@ export const SubPages: React.FC<SubPagesProps> = ({
           <Form15gGuideArticle onNavigate={onNavigate} showBackButton={false} />
         ) : matchedCluster.slug === '/epf-interest-calculator' ? (
           <EpfInterestGuideArticle onNavigate={onNavigate} />
+        ) : matchedCluster.slug === '/tds-rates-2026-27' || matchedCluster.slug === '/tds-vs-tcs' ? (
+          <section className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <div className="bg-white border border-violet-200/80 rounded-2xl p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-bold text-slate-900">
+                {matchedCluster.slug === '/tds-rates-2026-27'
+                  ? 'TDS Rates Chart FY 2026-27'
+                  : 'TDS vs TCS'}
+              </h2>
+            </div>
+          </section>
         ) : (
           <article className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-6">
             <div className="bg-white border border-violet-200/80 rounded-xl p-6 sm:p-8 space-y-5">
