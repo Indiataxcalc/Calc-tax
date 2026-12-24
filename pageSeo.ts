@@ -112,11 +112,11 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   '/pf-withdrawal-guide': {
     path: '/pf-withdrawal-guide',
     breadcrumbLabel: 'PF Withdrawal Guide',
-    title: 'EPF Withdrawal Online: Complete Rules, Procedure & Tax Guide (2026) | calctax.in',
+    title: 'EPF Withdrawal Online: Rules, Forms & Tax Guide (2026)',
     description:
-      'Demo SEO: Step-by-step EPF withdrawal procedure online via UAN portal. Check Form 19/31 rules, claim status tracking, TDS limits, and 5-year taxability rules.',
+      'Step-by-step EPF withdrawal online via UAN: Forms 19, 31, 10C, 10D, 5-year rule, ₹50,000 TDS and Form 121. Updated for 2026',
     keywords:
-      'epf withdrawal online, pf withdrawal rules 2026, form 19 form 31, epf withdrawal taxability, section 192a tds',
+      'epf withdrawal online, pf withdrawal rules 2026, form 19 form 31 form 10c form 10d, epf withdrawal taxability, section 392(7) tds, form 121 epf',
     ogType: 'article',
     ogImage: `${SITE_URL}/assets/epf-withdrawal-feature.jpg`,
     schemaType: 'Article',

@@ -261,7 +261,7 @@ export const CLUSTER_ARTICLES: ClusterArticle[] = [
     targetKeyword: 'epf withdrawal',
     category: 'High-Traffic Guide',
     summary:
-      'Complete EPF withdrawal rules for 2026: UAN & KYC steps, 75%/25% unemployment rules, Form 19/10C/31, Section 192A TDS, and Form 15G.',
+      'Step-by-step EPF withdrawal online via UAN: Forms 19, 31, 10C, 10D, 5-year rule, Section 392(7) ₹50,000 TDS, and Form 121. Updated for 2026.',
     readTime: '6 min read',
     linkedTool: 'epf',
     highlights: [
